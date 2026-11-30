@@ -64,7 +64,7 @@ Ollama must be running (`%LOCALAPPDATA%\Programs\Ollama`). To use the intended m
 ## Use
 
 ```powershell
-# 1. Data (first run takes a while: ~2,000 Kalshi price-history requests, cached afterwards)
+# 1. Data (first run takes a while: one Kalshi price-history request per game, cached)
 .venv\Scripts\markets-lab pull kalshi --historical   # NHL, NBA, NFL game markets + archive
 .venv\Scripts\markets-lab pull nhl
 .venv\Scripts\markets-lab pull stocks
@@ -91,7 +91,7 @@ Ollama must be running (`%LOCALAPPDATA%\Programs\Ollama`). To use the intended m
   fair probability minus (Kalshi ask + taker fee). Baselines: Elo (margin-of-victory scaled,
   between-season regression, K and home edge re-fit each season on earlier seasons only) and
   a Poisson goals model with decayed team strengths. Backtested walk-forward over four NHL
-  seasons and against about 2,000 Kalshi game markets with pre-game prices.
+  seasons and against 286 Kalshi game markets with pre-game prices (so far).
 - **Kalshi calibration.** For settled game markets, the price 6 hours before close against
   the outcome, by 10-cent bucket, with Wilson intervals, Brier and log loss, and the return
   from buying YES at the ask or NO at 1 - bid in every bucket, fees included.

@@ -204,6 +204,8 @@ def pull_snapshots(
         n += snap["yes_bid"] is not None
         if i % 25 == 0:
             conn.commit()  # short write transactions so other commands are not locked out
+        if i % 200 == 0:
+            print(f"  {series}: {i}/{len(rows)} price histories checked", flush=True)
     conn.commit()
     return n
 
