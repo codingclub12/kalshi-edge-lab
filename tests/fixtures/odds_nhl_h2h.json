@@ -1,0 +1,53 @@
+[
+  {
+    "id": "evt1",
+    "sport_key": "icehockey_nhl",
+    "sport_title": "NHL",
+    "commence_time": "2026-12-02T00:00:00Z",
+    "home_team": "Boston Bruins",
+    "away_team": "Montréal Canadiens",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "last_update": "2026-11-30T15:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-30T15:00:00Z",
+            "outcomes": [
+              {"name": "Boston Bruins", "price": -150},
+              {"name": "Montréal Canadiens", "price": 125}
+            ]
+          }
+        ]
+      },
+      {
+        "key": "fanduel",
+        "title": "FanDuel",
+        "last_update": "2026-11-30T15:01:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-30T15:01:00Z",
+            "outcomes": [
+              {"name": "Boston Bruins", "price": -146},
+              {"name": "Montréal Canadiens", "price": 122}
+            ]
+          }
+        ]
+      },
+      {
+        "key": "partialbook",
+        "title": "Partial",
+        "last_update": "2026-11-30T15:01:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [{"name": "Boston Bruins", "price": -200}]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -9,6 +9,11 @@ This repository is public. Treat everything committed to it as readable by anyon
 - No key is ever stored in this repo's files, including `config.yaml`, which is gitignored
   anyway. `config.example.yaml` holds placeholders only.
 - Phase 0 needs no credentials at all. The NHL stats API is public and unauthenticated.
+- The markets lab needs no credentials for Kalshi (public market-data endpoints only), the NHL
+  API or yfinance. The only key is `ODDS_API_KEY` for The Odds API. It is read from the
+  environment at run time; request URLs are redacted before they are cached or shown, so the
+  key is never written to `data/cache/` or printed in an error.
+- The local-AI summary talks to Ollama on `localhost` only and refuses any other host.
 - If a later phase needs a key (for example The Odds API, or Kalshi), it lives only in the OS
   secret store or in an environment variable on Tanner's own machine. Code reads it from the
   environment at run time and never writes it anywhere.
