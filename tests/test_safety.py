@@ -45,3 +45,27 @@ def test_src_has_no_order_placement():
                 if ORDER_NAME.search(called):
                     offenders.append(f"{path}: calls {called}")
     assert offenders == []
+
+
+def test_only_local_summary_sends_a_request_body():
+    """Every outbound call is a GET, except the local Ollama call in summary.py."""
+    offenders = []
+    for path in SRC.rglob("*.py"):
+        if path.name == "summary.py":
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                for kw in node.keywords:
+                    if kw.arg == "data" or (
+                        kw.arg == "method"
+                        and isinstance(kw.value, ast.Constant)
+                        and kw.value.value != "GET"
+                    ):
+                        offenders.append(f"{path}: {kw.arg}=")
+    assert offenders == []
+
+
+def test_paper_log_asserts_dry_run():
+    text = (SRC / "kalshi_edge_lab" / "paper.py").read_text(encoding="utf-8")
+    assert "assert DRY_RUN" in text
